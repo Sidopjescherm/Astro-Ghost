@@ -1,0 +1,55 @@
+---
+    const pageTitle = "About me"
+
+    const identity = {
+    firstName: "Sidney",
+    country: "The Netherlands",
+    occupation: "FDND student",
+    hobbies: ["Gaming", "Coding", "Reading"],
+    };
+
+    const skills = ["HTML", "CSS", "JavaScript", "Astro"];
+
+    const happy = true;
+    const finished = false;
+    const goal = 3;
+---
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width" />
+        <title>{pageTitle}</title>
+    </head>
+
+    <body>
+        <a href="/">Home</a>
+        <a href="/about/">About</a>
+        <a href="/blog/">Blog</a>
+
+        <h1>This is about me</h1>
+
+        <p>Making the best of the Astro tutorial</p>
+
+        {happy && <p>I am happy to be learning Astro!</p>}
+
+        {finished && <p>I finished this tutorial!</p>}
+
+        {goal === 3 ? <p>My goal is to finish in 3 days.</p> : <p>My goal is not 3 days.</p>}
+
+        <p>Here are a few facts about me:</p>
+        
+        <ul>
+            <li>My name is {identity.firstName}.</li>
+            <li>I live in {identity.country} and I am a {identity.occupation} at HVA.</li>
+            {identity.hobbies.length >= 2 &&
+                <li>Three of my hobbies are: {identity.hobbies[0]}, {identity.hobbies[1]} and {identity.hobbies[2]}</li>
+            }
+        </ul>
+
+        <p>My skills are:</p>
+
+        <ul>
+            {skills.map((skill) => <li>{skill}</li>)}
+        </ul>
+    </body>
+</html>

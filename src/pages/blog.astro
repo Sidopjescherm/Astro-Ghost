@@ -1,43 +1,15 @@
 ---
-    import Header from '../components/header.astro';
-    import '../styles/global.css';
-    import Footer from '../components/footer.astro'
-
-
+    import BaseLayout from "../layouts/baseLayout.astro";
     const pageTitle = "Blogs"
-
-    const identity = {
-    firstName: "Sidney",
-    country: "The Netherlands",
-    occupation: "FDND student",
-    hobbies: ["Gaming", "Coding", "Reading"],
-    };
-
-    const skills = ["HTML", "CSS", "JavaScript", "Astro"];
 ---
 
-<html>
-    <head>
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width" />
-        <title>{pageTitle}</title>
-    </head>
-
-    <body>
-        <Header />
-
-        <h1>This is a blog</h1>
-        
-        <p>Lookie here, a blog.</p>
-        <ul>
-            <li><a href="/posts/post-1">Blog number one</a></li>
-            <li><a href="/posts/post-2">Blog number two</a></li>
-            <li><a href="/posts/post-3">Blog number three</a></li>
-        </ul>
-
-        <Footer />
-    </body>
-    <script>
-        import "../scripts/menu.js";
-    </script>
-</html>
+<BaseLayout pageTitle={pageTitle}>
+    <h1>This is a blog</h1>
+    
+    <p>Lookie here, a blog.</p>
+    <ul>
+        <li><a href="/posts/post-1">Blog number one</a></li>
+        <li><a href="/posts/post-2">Blog number two</a></li>
+        <li><a href="/posts/post-3">Blog number three</a></li>
+    </ul>
+</BaseLayout>

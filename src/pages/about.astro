@@ -1,7 +1,5 @@
 ---
-    import Header from '../components/header.astro';
-    import Footer from '../components/footer.astro'
-    import '../styles/global.css';
+    import BaseLayout from "../layouts/baseLayout.astro";
 
     const pageTitle = "About me"
 
@@ -21,56 +19,43 @@
     const skillColor = "crimson";
     const fontWeight = "light";
 ---
-<html lang="en">
-    <head>
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width" />
-        <title>{pageTitle}</title>
-    </head>
 
-    <body>
-        <Header />
-
-        <h1>This is about me</h1>
-
-        <p>Making the best of the Astro tutorial</p>
-
-        {happy && <p>I am happy to be learning Astro!</p>}
-
-        {finished && <p>I finished this tutorial!</p>}
-
-        {goal === 3 ? <p>My goal is to finish in 3 days.</p> : <p>My goal is not 3 days.</p>}
-
-        <p>Here are a few facts about me:</p>
-        
-        <ul>
-            <li>My name is {identity.firstName}.</li>
-            <li>I live in {identity.country} and I am a {identity.occupation} at HVA.</li>
-            {identity.hobbies.length >= 2 &&
+<BaseLayout pageTitle={pageTitle}>
+    <h1>This is about me</h1>
+    
+    <p>Making the best of the Astro tutorial</p>
+    
+    {happy && <p>I am happy to be learning Astro!</p>}
+    
+    {finished && <p>I finished this tutorial!</p>}
+    
+    {goal === 3 ? <p>My goal is to finish in 3 days.</p> : <p>My goal is not 3 days.</p>}
+    
+    <p>Here are a few facts about me:</p>
+    
+    <ul>
+        <li>My name is {identity.firstName}.</li>
+        <li>I live in {identity.country} and I am a {identity.occupation} at HVA.</li>
+        {identity.hobbies.length >= 2 &&
                 <li>Three of my hobbies are: {identity.hobbies[0]}, {identity.hobbies[1]} and {identity.hobbies[2]}</li>
             }
-        </ul>
-
-        <p>My skills are:</p>
-
-        <ul>
-            {skills.map((skill) => <li class="skill">{skill}</li>)}
-        </ul>
-
-        <Footer />
-    </body>
-    <script>
-        import "../scripts/menu.js";
-    </script>
-
-    <style define:vars={{skillColor, fontWeight}}>
-        h1 {
-            color: purple;
-            font-size: 4rem;
-        }
-        .skill {
-            color: var(--skillColor);
-            font-weight: var(--fontWeight);
-        }
-    </style>
+    </ul>
+        
+    <p>My skills are:</p>
+        
+    <ul>
+        {skills.map((skill) => <li class="skill">{skill}</li>)}
+    </ul>
+</BaseLayout>
+        
+        <style define:vars={{skillColor, fontWeight}}>
+            h1 {
+                color: purple;
+                font-size: 4rem;
+            }
+            .skill {
+                color: var(--skillColor);
+                font-weight: var(--fontWeight);
+            }
+            </style>
 </html>
